@@ -42,6 +42,21 @@
         .mcq-opt.selected .letter{border-color:var(--c3);color:var(--c3);background:rgba(78,205,196,.1)}
         .mcq-opt .txt{font-size:13px;color:var(--i1);line-height:1.5}
         .mcq-opt.selected .txt{color:var(--iw)}
+ 
+        body.light{--c3:#0F5C57;--c4:#1A7A74;--c5:#36AFA7;--c6:#0B4A45;--c7:#083F3C;--c50:#E8FAF8;--c100:#B8F0EA;--i950:#FAFBFC;--i9:#F0F2F4;--i8:#FFFFFF;--i7:#E8ECF0;--i6:#DDE1E6;--i5:#C8CCD2;--i4:#6B7280;--i3:#9CA3AF;--i2:#4B5563;--i1:#374151;--i0:#1F2937;--iw:#111827;--pK:#0F6E56;--pT:#1A5FA5;--pS:#64748B;--pC:#7C3AED;--pR:#0D9488;--sc:#B45309;--sl:#DC2626}
+        body.light .side{background:var(--i9);border-color:var(--i6)}
+        body.light .tb{background:var(--i950);border-color:var(--i6)}
+        body.light .dn.active{background:rgba(15,92,87,.06)}
+        body.light .tile{border-color:var(--c3)}
+        body.light .tiles{border-color:var(--c3)}
+        body.light .trow:hover{background:var(--i9);border-left-color:var(--c3)}
+        body.light .mcq-opt{background:var(--i8);border-color:var(--i6)}
+        body.light .mcq-opt:hover{background:var(--i9);border-left-color:var(--c3)}
+        body.light .mcq-opt.selected{border-color:var(--c3);background:rgba(15,92,87,.04)}
+        body.light .mcq-opt.selected .letter{border-color:var(--c3);color:var(--c3);background:rgba(15,92,87,.08)}
+        body.light .mcq-opt .letter{border-color:var(--i5);color:var(--i4)}
+        body.light .vtg{background:var(--i8);border-color:var(--i6)}
+        body.light .vb.active{color:var(--c3);background:rgba(15,92,87,.08)}
     </style>
 </head>
 <body>
@@ -50,6 +65,8 @@
     <button class="vb active" onclick="sv('report',this)">Report</button>
     <button class="vb" onclick="sv('dashboard',this)">Dashboard</button>
     <button class="vb" onclick="sv('assess',this)">Assessment</button>
+    <div style="width:1px;height:16px;background:var(--i5);margin:0 2px"></div>
+    <button class="vb" id="theme-btn" onclick="toggleTheme()">Light</button>
 </div>
  
 <!-- ============================================================ -->
@@ -215,29 +232,33 @@
         <!-- Active indicator -->
         <div style="text-align:center;margin-bottom:28px"><div style="width:8px;height:8px;background:var(--c3);border-radius:50%;margin:0 auto 8px"></div><p style="font-size:10px;color:var(--i4)">Capital Markets Law Assessment</p></div>
  
-        <!-- Conversation flow -->
         <!-- System question -->
-        <div style="background:var(--i7);border-radius:14px;padding:14px 16px;margin-bottom:10px;margin-right:80px">
+        <p style="font-size:10px;color:var(--c3);margin-bottom:4px;margin-left:2px;letter-spacing:1px;font-weight:500">ELEMENT</p>
+        <div style="background:var(--i7);border-radius:14px;padding:14px 16px;margin-bottom:16px;margin-right:80px">
             <p style="font-size:13px;color:var(--i1);line-height:1.6">When we talk about securities regulation, what do you think the fundamental purpose is? What problem is it trying to solve?</p>
         </div>
  
         <!-- User response -->
-        <div style="background:var(--c6);border-radius:14px;padding:14px 16px;margin-bottom:10px;margin-left:80px">
+        <p style="font-size:10px;color:var(--i4);margin-bottom:4px;text-align:right;margin-right:2px">Manny</p>
+        <div style="background:var(--c6);border-radius:14px;padding:14px 16px;margin-bottom:16px;margin-left:80px">
             <p style="font-size:13px;color:var(--c50);line-height:1.6">At its core, securities regulation is about making sure investors have good information to make decisions. The whole framework goes back to the idea that if you're asking people to invest their money, they deserve to know what they're investing in.</p>
         </div>
  
         <!-- Follow-up -->
-        <div style="background:var(--i7);border-radius:14px;padding:14px 16px;margin-bottom:10px;margin-right:80px">
+        <p style="font-size:10px;color:var(--c3);margin-bottom:4px;margin-left:2px;letter-spacing:1px;font-weight:500">ELEMENT</p>
+        <div style="background:var(--i7);border-radius:14px;padding:14px 16px;margin-bottom:16px;margin-right:80px">
             <p style="font-size:13px;color:var(--i1);line-height:1.6">You mentioned that securities regulation is about making sure investors have good information to make decisions. I'm curious: when a smaller company wants to raise money privately rather than going public, how does that regulatory framework change? What makes a "private placement" different from what we'd see in a public offering?</p>
         </div>
  
         <!-- User response -->
+        <p style="font-size:10px;color:var(--i4);margin-bottom:4px;text-align:right;margin-right:2px">Manny</p>
         <div style="background:var(--c6);border-radius:14px;padding:14px 16px;margin-bottom:24px;margin-left:80px">
             <p style="font-size:13px;color:var(--c50);line-height:1.6">The key difference is the disclosure requirements. In a public offering, you have to file a registration statement with the SEC and produce a prospectus with detailed information. With a private placement under Regulation D, you're essentially getting an exemption from that registration requirement, but the trade-off is that you can only sell to accredited investors who are presumed sophisticated enough to evaluate the risks on their own.</p>
         </div>
  
         <!-- MCQ Section -->
-        <div style="background:var(--i8);border:1px solid var(--i6);border-radius:8px;padding:20px;margin-bottom:10px">
+        <p style="font-size:10px;color:var(--c3);margin-bottom:4px;margin-left:2px;letter-spacing:1px;font-weight:500">ELEMENT</p>
+        <div style="background:var(--i8);border:1px solid var(--i6);border-radius:8px;padding:20px;margin-bottom:10px;margin-right:80px">
             <p style="font-size:13px;font-weight:500;color:var(--iw);line-height:1.6;margin-bottom:16px">A company wants to raise money by selling ownership stakes to the public for the first time. Before doing so, the company must file a registration statement with the SEC containing detailed information about its business, finances, and risks. What is the primary purpose of requiring this disclosure?</p>
  
             <div style="display:flex;flex-direction:column;gap:6px">
@@ -261,7 +282,7 @@
         </div>
  
         <!-- Reasoning field -->
-        <div style="background:var(--i8);border:1px solid var(--i6);border-radius:8px;padding:16px;margin-bottom:24px">
+        <div style="background:var(--i8);border:1px solid var(--i6);border-radius:8px;padding:16px;margin-bottom:24px;margin-right:80px">
             <p style="font-size:12px;color:var(--c3);margin-bottom:10px">Why did you choose this answer? Please explain your reasoning:</p>
             <div style="background:var(--i9);border:1px solid var(--i6);border-radius:6px;padding:12px;min-height:80px">
                 <p style="font-size:12px;color:var(--i1);line-height:1.6">The SEC's disclosure framework under the Securities Act of 1933 is fundamentally about information asymmetry, not about merit review. The SEC doesn't approve or reject offerings based on quality. The registration statement and prospectus exist so that investors can evaluate the risks themselves with adequate information.</p>
@@ -270,6 +291,7 @@
         </div>
  
         <!-- Next conversation question -->
+        <p style="font-size:10px;color:var(--c3);margin-bottom:4px;margin-left:2px;letter-spacing:1px;font-weight:500">ELEMENT</p>
         <div style="background:var(--i7);border-radius:14px;padding:14px 16px;margin-right:80px">
             <p style="font-size:13px;color:var(--i1);line-height:1.6">That's a clear distinction. Let me push on something: you said the SEC doesn't evaluate the quality of offerings. But there are situations where the SEC can stop an offering from going forward. How do you reconcile that with what you just described?</p>
         </div>
@@ -292,8 +314,67 @@
 </div>
  
 <script>
-function sv(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('.vb').forEach(t=>t.classList.remove('active'));document.getElementById('v-'+id).classList.add('active');btn.classList.add('active')}
+function sv(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('.vb').forEach(t=>{if(!t.id)t.classList.remove('active')});document.getElementById('v-'+id).classList.add('active');btn.classList.add('active')}
 function selectOpt(el){el.closest('.mcq-opt').parentElement.querySelectorAll('.mcq-opt').forEach(o=>o.classList.remove('selected'));el.closest('.mcq-opt').classList.add('selected')}
+ 
+var darkMode = true;
+var colorMap = [
+    ['#0A0A0C','#FAFBFC'],['#0D0D0F','#F0F2F4'],['#131315','#FFFFFF'],['#1A1A1C','#E8ECF0'],
+    ['#222224','#DDE1E6'],['#333336','#C8CCD2'],['#4A4A4E','#6B7280'],['#666669','#9CA3AF'],
+    ['#8A8A8D','#4B5563'],['#B0B0B3','#374151'],['#D4D4D6','#1F2937'],['#E8E8EA','#111827'],
+    ['#4ECDC4','#0F5C57'],['#36AFA7','#1A7A74'],['#1A7A74','#36AFA7'],['#0F5C57','#0F5C57'],
+    ['#63B3ED','#1A5FA5'],['#A0AEC0','#64748B'],['#B794F4','#7C3AED'],['#9ADED8','#0D9488'],
+    ['#E8B86D','#B45309'],['#E07B7B','#DC2626']
+];
+ 
+function toggleTheme(){
+    darkMode = !darkMode;
+    document.body.classList.toggle('light');
+    document.getElementById('theme-btn').textContent = darkMode ? 'Light' : 'Dark';
+    var all = document.querySelectorAll('[style]');
+    all.forEach(function(el){
+        var s = el.getAttribute('style');
+        if(!s) return;
+        var ns = s;
+        if(darkMode){
+            colorMap.forEach(function(pair){ ns = ns.split(pair[1]).join(pair[0]); });
+        } else {
+            colorMap.forEach(function(pair){ ns = ns.split(pair[0]).join(pair[1]); });
+        }
+        ns = handleSpecials(ns, darkMode);
+        if(ns !== s) el.setAttribute('style', ns);
+    });
+    document.querySelectorAll('svg text').forEach(function(t){
+        var f = t.getAttribute('fill');
+        if(!f) return;
+        colorMap.forEach(function(pair){
+            if(f.toLowerCase() === pair[darkMode?1:0].toLowerCase()) t.setAttribute('fill', pair[darkMode?0:1]);
+        });
+    });
+    document.querySelectorAll('svg circle, svg polygon, svg line, svg div').forEach(function(el){
+        ['fill','stroke'].forEach(function(attr){
+            var v = el.getAttribute(attr);
+            if(!v || v === 'none') return;
+            colorMap.forEach(function(pair){
+                if(v.toLowerCase() === pair[darkMode?1:0].toLowerCase()) el.setAttribute(attr, pair[darkMode?0:1]);
+            });
+        });
+    });
+}
+function handleSpecials(s, isDark){
+    if(isDark){
+        s = s.replace(/rgba\(15,92,87,/g,'rgba(78,205,196,');
+        s = s.replace(/linear-gradient\(to right,#C8CCD2/g,'linear-gradient(to right,#222224');
+        s = s.replace(/linear-gradient\(to right,rgba\(180,83,9/g,'linear-gradient(to right,rgba(232,184,109');
+        s = s.replace(/linear-gradient\(to right,rgba\(220,38,38/g,'linear-gradient(to right,rgba(224,123,123');
+    } else {
+        s = s.replace(/rgba\(78,205,196,/g,'rgba(15,92,87,');
+        s = s.replace(/linear-gradient\(to right,#222224/g,'linear-gradient(to right,#C8CCD2');
+        s = s.replace(/linear-gradient\(to right,rgba\(232,184,109/g,'linear-gradient(to right,rgba(180,83,9');
+        s = s.replace(/linear-gradient\(to right,rgba\(224,123,123/g,'linear-gradient(to right,rgba(220,38,38');
+    }
+    return s;
+}
 </script>
 </body>
 </html>
