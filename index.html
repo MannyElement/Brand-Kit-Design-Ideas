@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEMENT Platform Simulations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root{--c50:#E8FAF8;--c100:#B8F0EA;--c3:#4ECDC4;--c4:#36AFA7;--c5:#1A7A74;--c6:#0F5C57;--c7:#083F3C;--i950:#0A0A0C;--i9:#0D0D0F;--i8:#131315;--i7:#1A1A1C;--i6:#222224;--i5:#333336;--i4:#4A4A4E;--i3:#666669;--i2:#8A8A8D;--i1:#B0B0B3;--i0:#D4D4D6;--iw:#E8E8EA;--pK:#4ECDC4;--pT:#63B3ED;--pS:#A0AEC0;--pC:#B794F4;--pR:#9ADED8;--sc:#E8B86D;--sl:#E07B7B;--ui:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;--nar:'Crimson Pro',Georgia,serif}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:var(--ui);background:var(--i950);color:var(--i0);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+        html,body{width:100%;min-height:100vh}
+        .shell{display:flex;min-height:100vh;width:100%}
+        .side{width:220px;min-width:220px;background:var(--i9);border-right:1px solid var(--i7);padding:20px 16px;position:fixed;top:0;bottom:0;z-index:10;display:flex;flex-direction:column}
+        .side .lg{display:flex;align-items:center;gap:8px;margin-bottom:24px}
+        .tile{display:flex;align-items:center;justify-content:center;border:1.5px solid var(--c3);border-radius:2px}
+        .tiles{border-width:1px}
+        .dn{font-size:11px;color:var(--i3);padding:7px 10px;cursor:pointer;margin-bottom:2px;border-left:2px solid transparent;transition:all .12s}
+        .dn:hover{color:var(--i1)}
+        .dn.active{color:var(--c3);background:rgba(78,205,196,.05);border-left-color:var(--c3);padding-left:8px}
+        .mn{margin-left:220px;flex:1;min-width:0}
+        .tb{height:44px;border-bottom:1px solid var(--i6);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;background:var(--i950);z-index:5}
+        .bc{font-size:11px;color:var(--i3)}.bc .act{color:var(--c3)}
+        .sl{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+        .sl span{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:500;white-space:nowrap}
+        .sl .ln{flex:1;height:1px}
+        .pb{height:3px;background:var(--i6);border-radius:1.5px;margin-bottom:8px}
+        .pb div{height:100%;border-radius:1.5px}
+        .pill{display:inline-block;border:1px solid;padding:2px 10px;border-radius:4px;font-size:10px;font-weight:500}
+        .view{display:none}.view.active{display:flex}
+        .vtg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:4px;background:var(--i8);border:1px solid var(--i6);border-radius:6px;padding:4px}
+        .vb{font-size:11px;color:var(--i3);cursor:pointer;padding:6px 14px;border-radius:4px;border:none;background:none;font-family:var(--ui);transition:all .12s}
+        .vb.active{color:var(--c3);background:rgba(78,205,196,.1)}
+        .vb:hover{color:var(--c3)}
+        .trow{display:grid;gap:6px;padding:11px 8px;border-bottom:1px solid var(--i7);align-items:center;cursor:pointer;border-left:2px solid transparent;transition:all .12s}
+        .trow:hover{background:var(--i9);border-left-color:var(--c3)}
+        .mcq-opt{background:var(--i8);border:1px solid var(--i6);border-radius:8px;padding:12px 14px;cursor:pointer;display:flex;align-items:start;gap:12px;transition:all .12s;border-left:2px solid transparent}
+        .mcq-opt:hover{border-left-color:var(--c3);background:var(--i9)}
+        .mcq-opt.selected{border-color:var(--c3);background:rgba(78,205,196,.04);border-left:2px solid var(--c3)}
+        .mcq-opt .letter{width:24px;height:24px;border-radius:2px;border:1.5px solid var(--i5);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--i3);flex-shrink:0;transition:all .12s}
+        .mcq-opt.selected .letter{border-color:var(--c3);color:var(--c3);background:rgba(78,205,196,.1)}
+        .mcq-opt .txt{font-size:13px;color:var(--i1);line-height:1.5}
+        .mcq-opt.selected .txt{color:var(--iw)}
+    </style>
+</head>
+<body>
+ 
+<div class="vtg">
+    <button class="vb active" onclick="sv('report',this)">Report</button>
+    <button class="vb" onclick="sv('dashboard',this)">Dashboard</button>
+    <button class="vb" onclick="sv('assess',this)">Assessment</button>
+</div>
+ 
+<!-- ============================================================ -->
+<!-- REPORT -->
+<!-- ============================================================ -->
+<div class="view active" id="v-report">
+<div class="shell">
+    <div class="side">
+        <div class="lg"><div class="tile" style="width:22px;height:25px"><span style="font-size:13px;color:var(--c3)">E</span></div><span style="font-size:10px;font-weight:500;color:var(--c3);letter-spacing:3px">ELEMENT</span></div>
+        <div class="dn">Dashboard</div><div class="dn active">My Results</div><div class="dn">Assessments</div><div class="dn">Admin Panel</div>
+        <div style="margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:14px;border-top:1px solid var(--i7)"><div class="tiles" style="width:28px;height:32px;border-color:var(--c3)"><span style="font-size:11px;color:var(--c3)">MA</span></div><div><p style="font-size:11px;color:var(--i0)">Manny</p><p style="font-size:9px;color:var(--i4)">manny@element-ai.io</p></div></div>
+    </div>
+    <div class="mn">
+        <div class="tb"><div class="bc">Dashboard &rsaquo; Results &rsaquo; <span class="act">Number Systems & Number Theory</span></div><div style="display:flex;align-items:center;gap:12px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#4A4A4E" stroke-width="1"/><circle cx="8" cy="8" r="2" stroke="#4A4A4E" stroke-width="1"/></svg><div class="tiles" style="width:28px;height:32px;border-color:var(--c3)"><span style="font-size:11px;color:var(--c3)">MA</span></div></div></div>
+        <div style="max-width:1040px;margin:0 auto;padding:0 48px 80px">
+ 
+            <!-- Hero -->
+            <div style="padding:48px 0 12px;text-align:center">
+                <div style="display:flex;justify-content:space-between;align-items:start;text-align:left;margin-bottom:28px">
+                    <div><p style="font-size:17px;font-weight:500;color:var(--iw);margin-bottom:3px">Number Systems & Number Theory</p><p style="font-size:11px;color:var(--i3)">Anonymous Candidate &middot; Mar 31, 2026</p></div>
+                    <div style="text-align:right"><p style="font-size:10px;color:var(--i4)">5 rounds &middot; Moderate Confidence</p><div style="display:flex;gap:12px;margin-top:4px;justify-content:flex-end"><span style="font-size:10px;color:var(--i3);cursor:pointer">Print</span><span style="font-size:10px;color:var(--i3);cursor:pointer">Share Link</span></div></div>
+                </div>
+                <div style="width:210px;height:242px;border:1.5px solid var(--c3);border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:16px;margin:0 auto">
+                    <span style="font-size:9px;color:var(--i4);position:absolute;top:10px;right:14px;letter-spacing:1px;text-transform:uppercase">Theoretical</span>
+                    <span style="font-size:10px;color:var(--c3);letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:6px">Established</span>
+                    <span style="font-size:27px;font-weight:300;color:var(--i0);letter-spacing:-.5px">Advanced</span>
+                </div>
+                <p style="font-size:12px;color:var(--i2);line-height:1.6;max-width:540px;margin:20px auto 0">Applies formal methods fluently and generates original structural arguments with strong cross-domain synthesis. Understanding operates at the integrative-generative boundary.</p>
+            </div>
+ 
+            <!-- Tier landscape -->
+            <div style="margin:32px 0 40px;position:relative;padding-top:24px">
+                <span style="font-size:9px;color:var(--c3);letter-spacing:1px;text-transform:uppercase;position:absolute;top:0;left:47%">Graduate Program Range</span>
+                <div style="position:relative">
+                    <div style="position:absolute;top:-8px;bottom:20px;left:42.3%;width:28.6%;border:1.5px dashed rgba(78,205,196,.35);border-radius:3px;z-index:1"></div>
+                    <div style="display:flex;gap:3px;height:72px;align-items:flex-end;margin-bottom:5px">
+                        <div style="flex:3;background:var(--i7);border-radius:2px 2px 0 0;height:22px;border:1px solid var(--i6)"></div>
+                        <div style="flex:2.5;background:var(--i7);border-radius:2px 2px 0 0;height:29px;border:1px solid var(--i6)"></div>
+                        <div style="flex:2;background:var(--i7);border-radius:2px 2px 0 0;height:37px;border:1px solid var(--i6)"></div>
+                        <div style="flex:1.5;background:var(--i7);border-radius:2px 2px 0 0;height:45px;border:1px solid var(--i6)"></div>
+                        <div style="flex:1;background:var(--c3);border-radius:2px 2px 0 0;height:53px;position:relative"><div style="position:absolute;left:4px;right:4px;top:50%;height:2px;background:rgba(255,255,255,.7);border-radius:1px"></div></div>
+                        <div style="flex:.7;background:var(--i7);border-radius:2px 2px 0 0;height:62px;border:1px solid var(--i6)"></div>
+                        <div style="flex:.3;background:var(--i7);border-radius:2px 2px 0 0;height:72px;border:1px solid var(--i6)"></div>
+                    </div>
+                    <div style="display:flex;gap:3px;font-size:10px"><span style="flex:3;color:var(--i5)">Foundational</span><span style="flex:2.5;color:var(--i5)">Developing</span><span style="flex:2;color:var(--i5)">Competent</span><span style="flex:1.5;color:var(--i5)">Accomplished</span><span style="flex:1;color:var(--c3);font-weight:500">Advanced</span><span style="flex:.7;color:var(--i5);font-size:9px">Distinguished</span><span style="flex:.3"></span></div>
+                </div>
+            </div>
+ 
+            <!-- Tabs -->
+            <div style="display:flex;gap:4px;margin-bottom:28px;border-bottom:1px solid var(--i6)">
+                <span style="font-size:11px;color:var(--c3);padding:8px 14px;border-bottom:1.5px solid var(--c3);font-weight:500;margin-bottom:-1px">Overview</span>
+                <span style="font-size:11px;color:var(--i3);padding:8px 14px">Sub-Domain Detail</span>
+                <span style="font-size:11px;color:var(--i3);padding:8px 14px">Conversation Transcript</span>
+                <span style="font-size:11px;color:var(--i3);padding:8px 14px">Methodology</span>
+            </div>
+ 
+            <!-- Analytical Profile -->
+            <div class="sl"><span style="color:var(--c3)">ANALYTICAL PROFILE</span><div class="ln" style="background:linear-gradient(to right,var(--i6),transparent)"></div></div>
+            <div style="display:flex;gap:24px;margin-bottom:32px">
+                <div style="flex:1">
+                    <svg width="100%" viewBox="0 0 200 200">
+                        <polygon points="100,15 185,60 165,165 35,165 15,60" fill="none" stroke="#222224" stroke-width="0.5"/>
+                        <polygon points="100,40 160,72 148,145 52,145 40,72" fill="none" stroke="#222224" stroke-width="0.5"/>
+                        <polygon points="100,65 135,84 131,125 69,125 65,84" fill="none" stroke="#222224" stroke-width="0.5"/>
+                        <polygon points="100,25 180,62 162,160 38,160 20,62" fill="rgba(78,205,196,0.08)" stroke="#4ECDC4" stroke-width="1.5"/>
+                        <circle cx="100" cy="25" r="5" fill="#0A0A0C" stroke="#4ECDC4" stroke-width="1.5"/>
+                        <circle cx="180" cy="62" r="5" fill="#0A0A0C" stroke="#4ECDC4" stroke-width="1.5"/>
+                        <circle cx="162" cy="160" r="5" fill="#0A0A0C" stroke="#4ECDC4" stroke-width="1.5"/>
+                        <circle cx="38" cy="160" r="5" fill="#0A0A0C" stroke="#4ECDC4" stroke-width="1.5"/>
+                        <circle cx="20" cy="62" r="5" fill="#0A0A0C" stroke="#4ECDC4" stroke-width="1.5"/>
+                        <text x="100" y="8" text-anchor="middle" fill="#4ECDC4" font-size="11" font-family="DM Sans" font-weight="500">K</text>
+                        <text x="196" y="64" fill="#63B3ED" font-size="11" font-family="DM Sans" font-weight="500">T</text>
+                        <text x="172" y="172" fill="#A0AEC0" font-size="11" font-family="DM Sans" font-weight="500">S</text>
+                        <text x="24" y="172" fill="#B794F4" font-size="11" font-family="DM Sans" font-weight="500">C</text>
+                        <text x="6" y="64" fill="#9ADED8" font-size="11" font-family="DM Sans" font-weight="500">R</text>
+                    </svg>
+                </div>
+                <div style="flex:1.3;display:flex;flex-direction:column;justify-content:center">
+                    <div style="position:relative;padding:12px 16px;margin-bottom:8px"><div style="position:absolute;top:0;left:0;width:12px;height:12px;border-top:1.5px solid var(--c3);border-left:1.5px solid var(--c3)"></div><div style="position:absolute;bottom:0;right:0;width:12px;height:12px;border-bottom:1.5px solid var(--c3);border-right:1.5px solid var(--c3)"></div><p style="font-size:15px;font-weight:500;color:var(--iw)">Structural Synthesizer</p></div>
+                    <p style="font-family:var(--nar);font-size:13px;color:var(--i1);line-height:1.75;padding:0 16px">Constructive Reasoning is the clear dominant pillar. Arguments are generated from first principles and woven into cross-domain architectures, not recited from memory. Rigor & Calibration runs closely behind, with precise awareness of what has been established versus assumed.</p>
+                </div>
+            </div>
+ 
+            <!-- Pillars (condensed) -->
+            <div style="margin-bottom:20px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="tile" style="width:24px;height:28px;border-color:var(--pK)"><span style="font-size:13px;color:var(--pK)">K</span></div><span style="font-size:13px;font-weight:500;color:var(--iw);flex:1">Knowledge Base</span><span class="pill" style="border-color:var(--c3);color:var(--c3)">Strong</span></div><div class="pb"><div style="width:82%;background:var(--pK)"></div></div><p style="font-size:12px;color:var(--i2);line-height:1.7">Commands a precise knowledge of the domain's foundational structures. Vocabulary is accurate and contextually deployed rather than recited.</p></div>
+            <div style="margin-bottom:20px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="tile" style="width:24px;height:28px;border-color:var(--pT)"><span style="font-size:13px;color:var(--pT)">T</span></div><span style="font-size:13px;font-weight:500;color:var(--iw);flex:1">Technical Facility</span><span class="pill" style="border-color:var(--c3);color:var(--c3)">Strong</span></div><div class="pb"><div style="width:80%;background:var(--pT)"></div></div><p style="font-size:12px;color:var(--i2);line-height:1.7">Executes formal techniques correctly and fluently. Technique selection is appropriate and execution is essentially error-free.</p></div>
+            <div style="margin-bottom:20px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="tile" style="width:24px;height:28px;border-color:var(--pS)"><span style="font-size:13px;color:var(--pS)">S</span></div><span style="font-size:13px;font-weight:500;color:var(--iw);flex:1">Strategic Judgment</span><span class="pill" style="border-color:var(--c3);color:var(--c3)">Strong</span></div><div class="pb"><div style="width:78%;background:var(--pS)"></div></div><p style="font-size:12px;color:var(--i2);line-height:1.7">Reliably identifies which theoretical tools apply and understands why. Distinguishes necessary from sufficient as a matter of course.</p></div>
+            <div style="margin-bottom:20px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="tile" style="width:24px;height:28px;border-color:var(--pC)"><span style="font-size:13px;color:var(--pC)">C</span></div><span style="font-size:13px;font-weight:500;color:var(--iw);flex:1">Constructive Reasoning</span><span class="pill" style="border-color:var(--c3);color:var(--c3)">Exceptional</span></div><div class="pb"><div style="width:94%;background:var(--pC)"></div></div><p style="font-size:12px;color:var(--i2);line-height:1.7">The dominant pillar. Generates original arguments rather than reproducing known ones. Each response builds an argument; none simply reports a result.</p></div>
+            <div style="margin-bottom:32px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="tile" style="width:24px;height:28px;border-color:var(--pR)"><span style="font-size:13px;color:var(--pR)">R</span></div><span style="font-size:13px;font-weight:500;color:var(--iw);flex:1">Rigor & Calibration</span><span class="pill" style="border-color:var(--c3);color:var(--c3)">Strong</span></div><div class="pb"><div style="width:80%;background:var(--pR)"></div></div><p style="font-size:12px;color:var(--i2);line-height:1.7">Consistently distinguishes what has been proved from what has been asserted.</p></div>
+ 
+            <!-- Strengths & Considerations -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:36px">
+                <div>
+                    <div class="sl"><span style="color:var(--c3)">STRENGTHS</span><div class="ln" style="background:linear-gradient(to right,var(--c5),transparent)"></div></div>
+                    <div style="background:var(--i8);border:1px solid var(--i6);border-radius:8px;padding:12px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><svg width="9" height="9" viewBox="0 0 14 14"><polygon points="7,1 13,7 7,13 1,7" fill="#4ECDC4"/></svg><span style="font-size:11px;font-weight:500;color:var(--iw)">Originates Arguments</span></div><p style="font-size:11px;color:var(--i2);line-height:1.55">Reasoning is constructed from first principles, not recalled.</p></div>
+                    <div style="background:var(--i8);border:1px solid var(--i6);border-radius:8px;padding:12px"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><svg width="9" height="9" viewBox="0 0 14 14"><polygon points="7,1 13,7 7,13 1,7" fill="#4ECDC4"/></svg><span style="font-size:11px;font-weight:500;color:var(--iw)">Cross-Domain Synthesis</span></div><p style="font-size:11px;color:var(--i2);line-height:1.55">Connections built explicitly, not merely asserted.</p></div>
+                </div>
+                <div>
+                    <div class="sl"><span style="color:var(--sc)">CONSIDERATIONS</span><div class="ln" style="background:linear-gradient(to right,rgba(232,184,109,.3),transparent)"></div></div>
+                    <div style="background:var(--i8);border:1px solid var(--i6);border-radius:8px;padding:12px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><svg width="9" height="9" viewBox="0 0 14 14"><polygon points="7,1 13,7 7,13 1,7" fill="none" stroke="#E8B86D" stroke-width="1.5"/></svg><span style="font-size:11px;font-weight:500;color:var(--iw)">Novel Constraints Not Probed</span></div><p style="font-size:11px;color:var(--i2);line-height:1.55">Extended proof under unfamiliar constraints not assessed.</p></div>
+                    <div style="background:var(--i8);border:1px solid var(--i6);border-radius:8px;padding:12px"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><svg width="9" height="9" viewBox="0 0 14 14"><polygon points="7,1 13,7 7,13 1,7" fill="none" stroke="#E8B86D" stroke-width="1.5"/></svg><span style="font-size:11px;font-weight:500;color:var(--iw)">Partial Domain Coverage</span></div><p style="font-size:11px;color:var(--i2);line-height:1.55">Three of nine sub-domains were not reached.</p></div>
+                </div>
+            </div>
+ 
+            <!-- Executive Summary -->
+            <div class="sl"><span style="color:var(--c3)">EXECUTIVE SUMMARY</span><div class="ln" style="background:linear-gradient(to right,var(--i6),transparent)"></div></div>
+            <div style="background:var(--i8);border:1px solid var(--i6);border-radius:8px;padding:20px">
+                <p style="font-family:var(--nar);font-size:14px;color:var(--i1);line-height:1.78;margin-bottom:14px">This candidate reasons from the inside out. Asked about number theory, they began not with a list of interesting results but with the Peano axioms and the observation that the entire complexity of the field lives in the interaction between two operations that are individually transparent.</p>
+                <p style="font-family:var(--nar);font-size:14px;color:var(--i1);line-height:1.78">Across five exchanges, the profile is one of genuine generativity: arguments built from principles, connections synthesized across conceptual distances, and calibration maintained about what has been established versus what remains open. What was seen is strong and coherent. What remains to be seen is broader.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+ 
+<!-- ============================================================ -->
+<!-- DASHBOARD -->
+<!-- ============================================================ -->
+<div class="view" id="v-dashboard">
+<div class="shell">
+    <div class="side">
+        <div class="lg"><div class="tile" style="width:22px;height:25px"><span style="font-size:13px;color:var(--c3)">E</span></div><span style="font-size:10px;font-weight:500;color:var(--c3);letter-spacing:3px">ELEMENT</span></div>
+        <div class="dn active">Dashboard</div><div class="dn">My Results</div><div class="dn">Assessments</div><div class="dn">Admin Panel</div>
+        <div style="margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:14px;border-top:1px solid var(--i7)"><div class="tiles" style="width:28px;height:32px;border-color:var(--c3)"><span style="font-size:11px;color:var(--c3)">MA</span></div><div><p style="font-size:11px;color:var(--i0)">Manny</p><p style="font-size:9px;color:var(--i4)">manny@element-ai.io</p></div></div>
+    </div>
+    <div class="mn">
+        <div class="tb"><div class="bc">Dashboard</div><div style="display:flex;align-items:center;gap:12px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#4A4A4E" stroke-width="1"/><circle cx="8" cy="8" r="2" stroke="#4A4A4E" stroke-width="1"/></svg><div class="tiles" style="width:28px;height:32px;border-color:var(--c3)"><span style="font-size:11px;color:var(--c3)">MA</span></div></div></div>
+        <div style="padding:24px 36px 80px;max-width:1200px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><span style="font-size:16px;font-weight:500;color:var(--iw)">Dashboard</span><span style="font-size:11px;color:var(--i3)">Apr 2, 2026</span></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--i6);border-radius:2px;overflow:hidden;margin-bottom:28px">
+                <div style="background:var(--i8);padding:20px;text-align:center"><p style="font-size:34px;font-weight:300;color:var(--i3);letter-spacing:-2px">8</p><p style="font-size:9px;color:var(--i5);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px">Not started</p></div>
+                <div style="background:var(--i8);padding:20px;text-align:center"><p style="font-size:34px;font-weight:300;color:var(--sc);letter-spacing:-2px">0</p><p style="font-size:9px;color:var(--i5);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px">In progress</p></div>
+                <div style="background:var(--i8);padding:20px;text-align:center"><p style="font-size:34px;font-weight:300;color:var(--c3);letter-spacing:-2px">17</p><p style="font-size:9px;color:var(--i5);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px">Completed</p></div>
+            </div>
+            <div style="display:flex;gap:4px;margin-bottom:20px;border-bottom:1px solid var(--i6)">
+                <span style="font-size:11px;color:var(--c3);padding:8px 14px;border-bottom:1.5px solid var(--c3);font-weight:500;margin-bottom:-1px">Completed 17</span>
+                <span style="font-size:11px;color:var(--i3);padding:8px 14px">Pending 8</span>
+            </div>
+            <div style="display:grid;grid-template-columns:2.5fr 1.8fr .9fr .9fr .5fr;gap:6px;padding:8px 8px;border-bottom:1px solid var(--i6)"><span style="font-size:9px;color:var(--i4);text-transform:uppercase;letter-spacing:1px">Assessment</span><span style="font-size:9px;color:var(--i4);text-transform:uppercase;letter-spacing:1px">Domain</span><span style="font-size:9px;color:var(--i4);text-transform:uppercase;letter-spacing:1px">Assigned by</span><span style="font-size:9px;color:var(--i4);text-transform:uppercase;letter-spacing:1px">Tier</span><span style="font-size:9px;color:var(--i4);text-transform:uppercase;letter-spacing:1px">Date</span></div>
+            <div class="trow" style="grid-template-columns:2.5fr 1.8fr .9fr .9fr .5fr"><span style="font-size:12px;color:var(--iw)">American Cultural Fluency</span><span style="font-size:11px;color:var(--i3)">American Cultural Fluency</span><div style="display:flex;align-items:center;gap:5px"><div class="tiles" style="width:18px;height:21px;border-color:var(--i4)"><span style="font-size:7px;color:var(--i2)">MA</span></div><span style="font-size:10px;color:var(--i3)">Manny</span></div><span style="font-size:11px;color:var(--i2);font-weight:500">Accomplished</span><span style="font-size:11px;color:var(--i4)">Apr 1</span></div>
+            <div class="trow" style="grid-template-columns:2.5fr 1.8fr .9fr .9fr .5fr"><span style="font-size:12px;color:var(--iw)">Number Systems & Number Theory</span><span style="font-size:11px;color:var(--i3)">Number Theory</span><div style="display:flex;align-items:center;gap:5px"><div class="tiles" style="width:18px;height:21px;border-color:var(--pT)"><span style="font-size:7px;color:var(--pT)">MD</span></div><span style="font-size:10px;color:var(--i3)">Martin</span></div><span style="font-size:11px;color:var(--c3);font-weight:500">Advanced</span><span style="font-size:11px;color:var(--i4)">Mar 31</span></div>
+            <div class="trow" style="grid-template-columns:2.5fr 1.8fr .9fr .9fr .5fr"><span style="font-size:12px;color:var(--iw)">Cardiology</span><span style="font-size:11px;color:var(--i3)">Cardiology</span><div style="display:flex;align-items:center;gap:5px"><div class="tiles" style="width:18px;height:21px;border-color:var(--pT)"><span style="font-size:7px;color:var(--pT)">MD</span></div><span style="font-size:10px;color:var(--i3)">Martin</span></div><span style="font-size:11px;color:var(--i4);font-weight:500">Foundational</span><span style="font-size:11px;color:var(--i4)">Mar 31</span></div>
+            <div class="trow" style="grid-template-columns:2.5fr 1.8fr .9fr .9fr .5fr"><span style="font-size:12px;color:var(--iw)">Wine</span><span style="font-size:11px;color:var(--i3)">Wine</span><div style="display:flex;align-items:center;gap:5px"><div class="tiles" style="width:18px;height:21px;border-color:var(--i4)"><span style="font-size:7px;color:var(--i2)">MA</span></div><span style="font-size:10px;color:var(--i3)">Manny</span></div><span style="font-size:11px;color:var(--i2);font-weight:500">Accomplished</span><span style="font-size:11px;color:var(--i4)">Mar 30</span></div>
+            <div class="trow" style="grid-template-columns:2.5fr 1.8fr .9fr .9fr .5fr"><span style="font-size:12px;color:var(--iw)">Pokemon Battles</span><span style="font-size:11px;color:var(--i3)">Pokemon</span><div style="display:flex;align-items:center;gap:5px"><div class="tiles" style="width:18px;height:21px;border-color:var(--pT)"><span style="font-size:7px;color:var(--pT)">MD</span></div><span style="font-size:10px;color:var(--i3)">Martin</span></div><span style="font-size:11px;color:var(--i3);font-weight:500">Competent</span><span style="font-size:11px;color:var(--i4)">Mar 30</span></div>
+            <div class="trow" style="grid-template-columns:2.5fr 1.8fr .9fr .9fr .5fr"><span style="font-size:12px;color:var(--iw)">Existential Philosophy</span><span style="font-size:11px;color:var(--i3)">Existential Philosophy</span><div style="display:flex;align-items:center;gap:5px"><div class="tiles" style="width:18px;height:21px;border-color:var(--i4)"><span style="font-size:7px;color:var(--i2)">MA</span></div><span style="font-size:10px;color:var(--i3)">Manny</span></div><span style="font-size:11px;color:var(--i2);font-weight:500">Accomplished</span><span style="font-size:11px;color:var(--i4)">Mar 30</span></div>
+        </div>
+    </div>
+</div>
+</div>
+ 
+<!-- ============================================================ -->
+<!-- ASSESSMENT -->
+<!-- ============================================================ -->
+<div class="view" id="v-assess">
+<div style="min-height:100vh;display:flex;flex-direction:column">
+    <!-- Minimal header -->
+    <div style="height:44px;border-bottom:1px solid var(--i6);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 24px">
+        <div class="tile" style="width:20px;height:23px"><span style="font-size:12px;color:var(--c3)">E</span></div>
+        <span style="font-size:10px;font-weight:500;color:var(--c3);letter-spacing:3px">ELEMENT</span>
+    </div>
+ 
+    <div style="flex:1;max-width:720px;margin:0 auto;padding:32px 24px 120px;width:100%">
+        <!-- Active indicator -->
+        <div style="text-align:center;margin-bottom:28px"><div style="width:8px;height:8px;background:var(--c3);border-radius:50%;margin:0 auto 8px"></div><p style="font-size:10px;color:var(--i4)">Capital Markets Law Assessment</p></div>
+ 
+        <!-- Conversation flow -->
+        <!-- System question -->
+        <div style="background:var(--i7);border-radius:14px;padding:14px 16px;margin-bottom:10px;margin-right:80px">
+            <p style="font-size:13px;color:var(--i1);line-height:1.6">When we talk about securities regulation, what do you think the fundamental purpose is? What problem is it trying to solve?</p>
+        </div>
+ 
+        <!-- User response -->
+        <div style="background:var(--c6);border-radius:14px;padding:14px 16px;margin-bottom:10px;margin-left:80px">
+            <p style="font-size:13px;color:var(--c50);line-height:1.6">At its core, securities regulation is about making sure investors have good information to make decisions. The whole framework goes back to the idea that if you're asking people to invest their money, they deserve to know what they're investing in.</p>
+        </div>
+ 
+        <!-- Follow-up -->
+        <div style="background:var(--i7);border-radius:14px;padding:14px 16px;margin-bottom:10px;margin-right:80px">
+            <p style="font-size:13px;color:var(--i1);line-height:1.6">You mentioned that securities regulation is about making sure investors have good information to make decisions. I'm curious: when a smaller company wants to raise money privately rather than going public, how does that regulatory framework change? What makes a "private placement" different from what we'd see in a public offering?</p>
+        </div>
+ 
+        <!-- User response -->
+        <div style="background:var(--c6);border-radius:14px;padding:14px 16px;margin-bottom:24px;margin-left:80px">
+            <p style="font-size:13px;color:var(--c50);line-height:1.6">The key difference is the disclosure requirements. In a public offering, you have to file a registration statement with the SEC and produce a prospectus with detailed information. With a private placement under Regulation D, you're essentially getting an exemption from that registration requirement, but the trade-off is that you can only sell to accredited investors who are presumed sophisticated enough to evaluate the risks on their own.</p>
+        </div>
+ 
+        <!-- MCQ Section -->
+        <div style="background:var(--i8);border:1px solid var(--i6);border-radius:8px;padding:20px;margin-bottom:10px">
+            <p style="font-size:13px;font-weight:500;color:var(--iw);line-height:1.6;margin-bottom:16px">A company wants to raise money by selling ownership stakes to the public for the first time. Before doing so, the company must file a registration statement with the SEC containing detailed information about its business, finances, and risks. What is the primary purpose of requiring this disclosure?</p>
+ 
+            <div style="display:flex;flex-direction:column;gap:6px">
+                <div class="mcq-opt" onclick="selectOpt(this)">
+                    <div class="letter">A</div>
+                    <div class="txt">To guarantee that investors will not lose money if the company fails</div>
+                </div>
+                <div class="mcq-opt selected">
+                    <div class="letter">B</div>
+                    <div class="txt">To ensure investors have access to material information so they can make informed decisions about whether to invest</div>
+                </div>
+                <div class="mcq-opt" onclick="selectOpt(this)">
+                    <div class="letter">C</div>
+                    <div class="txt">To prevent companies from selling securities at prices higher than their actual value</div>
+                </div>
+                <div class="mcq-opt" onclick="selectOpt(this)">
+                    <div class="letter">D</div>
+                    <div class="txt">To allow the SEC to determine whether the company is a good investment and approve only high-quality offerings</div>
+                </div>
+            </div>
+        </div>
+ 
+        <!-- Reasoning field -->
+        <div style="background:var(--i8);border:1px solid var(--i6);border-radius:8px;padding:16px;margin-bottom:24px">
+            <p style="font-size:12px;color:var(--c3);margin-bottom:10px">Why did you choose this answer? Please explain your reasoning:</p>
+            <div style="background:var(--i9);border:1px solid var(--i6);border-radius:6px;padding:12px;min-height:80px">
+                <p style="font-size:12px;color:var(--i1);line-height:1.6">The SEC's disclosure framework under the Securities Act of 1933 is fundamentally about information asymmetry, not about merit review. The SEC doesn't approve or reject offerings based on quality. The registration statement and prospectus exist so that investors can evaluate the risks themselves with adequate information.</p>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px"><span style="font-size:10px;color:var(--i4)">247 / 1000</span></div>
+        </div>
+ 
+        <!-- Next conversation question -->
+        <div style="background:var(--i7);border-radius:14px;padding:14px 16px;margin-right:80px">
+            <p style="font-size:13px;color:var(--i1);line-height:1.6">That's a clear distinction. Let me push on something: you said the SEC doesn't evaluate the quality of offerings. But there are situations where the SEC can stop an offering from going forward. How do you reconcile that with what you just described?</p>
+        </div>
+ 
+        <!-- Input area -->
+        <div style="position:fixed;bottom:56px;left:50%;transform:translateX(-50%);width:100%;max-width:720px;padding:0 24px">
+            <div style="background:var(--i8);border:1px solid var(--i6);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px">
+                <div style="flex:1;font-size:12px;color:var(--i4)">Type your response...</div>
+                <div style="width:28px;height:28px;border-radius:50%;border:1px solid var(--i6);display:flex;align-items:center;justify-content:center;cursor:pointer">
+                    <svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 2v8M8 2L5 5M8 2l3 3M4 12h8" stroke="#4A4A4E" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div style="width:28px;height:28px;border-radius:50%;background:var(--c3);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.5">
+                    <svg width="12" height="12" viewBox="0 0 16 16"><path d="M2 14L14 8L2 2V6.5L10 8L2 9.5V14Z" fill="#0A0A0C"/></svg>
+                </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:4px"><span style="font-size:9px;color:var(--i5)">0 / 2000</span></div>
+        </div>
+    </div>
+</div>
+</div>
+ 
+<script>
+function sv(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('.vb').forEach(t=>t.classList.remove('active'));document.getElementById('v-'+id).classList.add('active');btn.classList.add('active')}
+function selectOpt(el){el.closest('.mcq-opt').parentElement.querySelectorAll('.mcq-opt').forEach(o=>o.classList.remove('selected'));el.closest('.mcq-opt').classList.add('selected')}
+</script>
+</body>
+</html>
